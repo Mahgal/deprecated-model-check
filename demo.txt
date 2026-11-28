@@ -1,0 +1,14 @@
+deprecated-model-check  examples/demo-repo
+File                         Line   Model                  Status
+--------------------------------------------------------------------------
+README.md                    3      gpt-5.1                removed
+app.py                       3      gpt-4o                 removed
+app.py                       4      o3                     removed
+app.py                       5      gpt-5-mini             removed
+config.yaml                  2      gpt-4.1                removed
+config.yaml                  3      gpt-5.3-codex          removed
+config.yaml                  4      gpt-5.3-codex-spark    unlisted
+
+7 hit(s), 7 deprecated model(s): gpt-4.1, gpt-4o, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.3-codex-spark, o3
+Fix: point each hit at a model your provider still lists;
+Pydantic AI v2.77+ now warns on these, Cline v4.1.28 dropped them.
