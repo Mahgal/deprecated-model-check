@@ -5,10 +5,12 @@ README.md                    3      gpt-5.1                removed
 app.py                       3      gpt-4o                 removed
 app.py                       4      o3                     removed
 app.py                       5      gpt-5-mini             removed
+app.py                       6      claude-sonnet-4-5-20250929 retired
 config.yaml                  2      gpt-4.1                removed
 config.yaml                  3      gpt-5.3-codex          removed
 config.yaml                  4      gpt-5.3-codex-spark    unlisted
+config.yaml                  5      gemini-2.5-pro         rerouted
 
-7 hit(s), 7 deprecated model(s): gpt-4.1, gpt-4o, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.3-codex-spark, o3
+9 hit(s), 9 deprecated model(s): claude-sonnet-4-5-20250929, gemini-2.5-pro, gpt-4.1, gpt-4o, gpt-5-mini, gpt-5.1, gpt-5.3-codex, gpt-5.3-codex-spark, o3
 Fix: point each hit at a model your provider still lists;
-Pydantic AI v2.77+ now warns on these, Cline v4.1.28 dropped them.
+retired IDs fail, rerouted IDs silently run (and bill as) a different model.

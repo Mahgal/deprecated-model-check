@@ -12,6 +12,13 @@ The bundled deprecation list is sourced, not guessed:
   gpt-5.3-codex-spark is no longer listed for ChatGPT subscriptions.
 - Pydantic AI v2.77.0 (2026-11-27) added DeprecatedModelWarning for
   requests targeting deprecated Anthropic or OpenAI models.
+- Claude Sonnet 4.5 (claude-sonnet-4-5-20250929 and the
+  claude-sonnet-4-5 alias) retired on the Claude API 2026-11-30;
+  Anthropic recommends claude-sonnet-5-5.
+- From 2026-12-01, Gemini API requests to gemini-2.5-pro route to
+  gemini-3.8-flash and gemini-2.5-flash route to gemini-3.5-flash-lite,
+  billed at the new model rates: the pinned ID no longer runs the
+  named model (status "rerouted").
 """
 import argparse
 import json
@@ -30,6 +37,10 @@ DEPRECATED = {
     "gpt-5.3-codex-spark": ("unlisted", "no longer listed for ChatGPT subscriptions, Cline v4.1.28"),
     "o3": ("removed", "removed from Cline catalog v4.1.28, 2026-11-27"),
     "o3-pro": ("removed", "removed from Cline catalog v4.1.28, 2026-11-27"),
+    "claude-sonnet-4-5": ("retired", "retired on the Claude API 2026-11-30; use claude-sonnet-5-5"),
+    "claude-sonnet-4-5-20250929": ("retired", "retired on the Claude API 2026-11-30; use claude-sonnet-5-5"),
+    "gemini-2.5-pro": ("rerouted", "routes to gemini-3.8-flash from 2026-12-01, billed at new rates"),
+    "gemini-2.5-flash": ("rerouted", "routes to gemini-3.5-flash-lite from 2026-12-01, billed at new rates"),
 }
 
 TEXT_EXTS = {
@@ -99,7 +110,7 @@ def render(findings: list, root) -> str:
     lines.append("")
     lines.append(f"{len(findings)} hit(s), {len(models)} deprecated model(s): {', '.join(models)}")
     lines.append("Fix: point each hit at a model your provider still lists;")
-    lines.append("Pydantic AI v2.77+ now warns on these, Cline v4.1.28 dropped them.")
+    lines.append("retired IDs fail, rerouted IDs silently run (and bill as) a different model.")
     return "\n".join(lines)
 
 

@@ -63,8 +63,23 @@ class TestDeprecatedModelCheck(unittest.TestCase):
         root = Path(__file__).parent.parent / "examples" / "demo-repo"
         f = dmc.scan(root)
         models = sorted({x["model"] for x in f})
-        self.assertEqual(models, ["gpt-4.1", "gpt-4o", "gpt-5-mini", "gpt-5.1",
+        self.assertEqual(models, ["claude-sonnet-4-5-20250929", "gemini-2.5-pro",
+                                  "gpt-4.1", "gpt-4o", "gpt-5-mini", "gpt-5.1",
                                   "gpt-5.3-codex", "gpt-5.3-codex-spark", "o3"])
+
+    def test_retired_claude_alias(self):
+        root = self.make_repo({"a.py": 'M = "claude-sonnet-4-5"\n'})
+        f = dmc.scan(root)
+        self.assertEqual([(x["model"], x["status"]) for x in f], [("claude-sonnet-4-5", "retired")])
+
+    def test_rerouted_gemini_flash(self):
+        root = self.make_repo({"c.yaml": "m: gemini-2.5-flash\n"})
+        f = dmc.scan(root)
+        self.assertEqual([(x["model"], x["status"]) for x in f], [("gemini-2.5-flash", "rerouted")])
+
+    def test_boundary_flash_lite_not_matched(self):
+        root = self.make_repo({"c.yaml": "m: gemini-2.5-flash-lite\n"})
+        self.assertEqual(dmc.scan(root), [])
 
 
 if __name__ == "__main__":
